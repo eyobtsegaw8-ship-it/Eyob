@@ -1,2 +1,2 @@
 # Eyob
-it is computer science
+it is Eyob mini project

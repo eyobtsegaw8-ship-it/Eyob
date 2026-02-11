@@ -1,0 +1,272 @@
+!
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prison Information Management System</title>
+    <link rel="stylesheet" href="/Eyob/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="page">
+        <div class="login-container">
+            <div class="login-header">
+                <img src="/Eyob/images/dtulogo.jpg" alt="dtu Logo" class="logo">
+                <h1>Debre Tabor Prison Office</h1>
+                <h2>Prison Information Management System</h2>
+            </div>
+            <div class="login-form">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username"><i class="fas fa-user"></i> Username</label>
+                        <input type="text" id="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password"><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                    <div class="form-footer">
+                        <p>Contact System Administrator for account issues</p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboardPage" class="page hidden">
+        <header class="header">
+            <div class="header-left">
+                <img src="images/bdu-logo.jpg" alt="Logo" class="header-logo">
+                <h1>Prison Management System</h1>
+            </div>
+            <div class="header-right">
+                <div class="user-info">
+                    <span id="currentUser">Loading...</span>
+                    <span id="currentRole" class="role-badge"></span>
+                </div>
+                <button id="logoutBtn" class="btn btn-danger">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </header>
+
+        <div class="main-container">
+            <!-- Sidebar -->
+            <nav class="sidebar" id="sidebar">
+                <ul class="nav-menu">
+                    <li><a href="#" data-page="dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+
+                    <!-- Admin Menu -->
+                    <li class="menu-section admin-only">
+                        <span><i class="fas fa-user-shield"></i> Administration</span>
+                        <ul class="submenu">
+                            <li><a href="#" data-page="users"><i class="fas fa-users"></i> User Management</a></li>
+                            <li><a href="#" data-page="create-account"><i class="fas fa-user-plus"></i> Create
+                                    Account</a></li>
+                            <li><a href="#" data-page="change-account"><i class="fas fa-user-edit"></i> Change
+                                    Account</a></li>
+                            <li><a href="#" data-page="backup"><i class="fas fa-database"></i> Backup & Recovery</a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <!-- Prisoner Management -->
+                    <li class="menu-section">
+                        <span><i class="fas fa-user-injured"></i> Prisoner Management</span>
+                        <ul class="submenu">
+                            <li><a href="#" data-page="register-prisoner"><i class="fas fa-user-plus"></i> Register
+                                    Prisoner</a></li>
+                            <li><a href="#" data-page="prisoners"><i class="fas fa-list"></i> View Prisoners</a></li>
+                            <li><a href="#" data-page="search-prisoner"><i class="fas fa-search"></i> Search
+                                    Prisoner</a></li>
+                            <li class="admin-only"><a href="#" data-page="inactive-prisoner"><i
+                                        class="fas fa-user-slash"></i> Inactivate Prisoner</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Court & Appointments -->
+                    <li class="menu-section">
+                        <span><i class="fas fa-gavel"></i> Court Appointments</span>
+                        <ul class="submenu">
+                            <li><a href="#" data-page="record-appointment"><i class="fas fa-calendar-plus"></i> Record
+                                    Appointment</a></li>
+                            <li><a href="#" data-page="view-appointments"><i class="fas fa-calendar-alt"></i> View
+                                    Appointments</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Transfers -->
+                    <li class="menu-section">
+                        <span><i class="fas fa-exchange-alt"></i> Transfers</span>
+                        <ul class="submenu">
+                            <li><a href="#" data-page="request-transfer"><i class="fas fa-paper-plane"></i> Request
+                                    Transfer</a></li>
+                            <li class="police-only"><a href="#" data-page="approve-transfer"><i
+                                        class="fas fa-check-circle"></i> Approve Transfers</a></li>
+                            <li><a href="#" data-page="view-transfers"><i class="fas fa-list"></i> View Transfers</a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <!-- Visits -->
+                    <li class="menu-section">
+                        <span><i class="fas fa-clock"></i> Visiting Schedule</span>
+                        <ul class="submenu">
+                            <li><a href="#" data-page="reserve-visit"><i class="fas fa-calendar-check"></i> Reserve
+                                    Visit</a></li>
+                            <li><a href="#" data-page="view-visits"><i class="fas fa-eye"></i> View Visits</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Reports -->
+                    <li class="menu-section police-only">
+                        <span><i class="fas fa-chart-bar"></i> Reports</span>
+                        <ul class="submenu">
+                            <li><a href="#" data-page="generate-report"><i class="fas fa-file-alt"></i> Generate
+                                    Report</a></li>
+                            <li><a href="#" data-page="view-reports"><i class="fas fa-file"></i> View Reports</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Work Assignment -->
+                    <li class="menu-section police-only">
+                        <span><i class="fas fa-tasks"></i> Work Assignment</span>
+                        <ul class="submenu">
+                            <li><a href="#" data-page="assign-work"><i class="fas fa-user-tag"></i> Assign Work</a></li>
+                            <li><a href="#" data-page="view-work"><i class="fas fa-list"></i> View Assignments</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Personal -->
+                    <li class="menu-section">
+                        <span><i class="fas fa-user"></i> Personal</span>
+                        <ul class="submenu">
+                            <li><a href="#" data-page="personal-info"><i class="fas fa-id-card"></i> Personal
+                                    Information</a></li>
+                            <li class="prisoner-only"><a href="#" data-page="introduce-work"><i
+                                        class="fas fa-briefcase"></i> Introduce Work</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Activity Logs -->
+                    <li class="menu-section admin-only">
+                        <a href="#" data-page="activity-logs"><i class="fas fa-history"></i> Activity Logs</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="content" id="mainContent">
+                <div class="content-header">
+                    <h2 id="pageTitle">Dashboard</h2>
+                    <div class="notifications">
+                        <button id="notificationsBtn" class="btn btn-secondary">
+                            <i class="fas fa-bell"></i>
+                            <span id="notificationCount" class="badge">0</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dashboard Content -->
+                <div id="dashboardContent" class="page-content">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-user-injured"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="activePrisoners">0</h3>
+                                <p>Active Prisoners</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-calendar-day"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="todaysAppointments">0</h3>
+                                <p>Today's Appointments</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="pendingTransfers">0</h3>
+                                <p>Pending Transfers</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="activeUsers">0</h3>
+                                <p>Active Users</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="dashboard-section">
+                            <h3>Recent Activities</h3>
+                            <div class="activity-list" id="recentActivities">
+                                <!-- Activities will be loaded here -->
+                            </div>
+                        </div>
+                        <div class="dashboard-section">
+                            <h3>Quick Actions</h3>
+                            <div class="quick-actions">
+                                <button class="quick-action-btn" data-page="register-prisoner">
+                                    <i class="fas fa-user-plus"></i>
+                                    <span>Register Prisoner</span>
+                                </button>
+                                <button class="quick-action-btn" data-page="record-appointment">
+                                    <i class="fas fa-calendar-plus"></i>
+                                    <span>Record Appointment</span>
+                                </button>
+                                <button class="quick-action-btn" data-page="request-transfer">
+                                    <i class="fas fa-paper-plane"></i>
+                                    <span>Request Transfer</span>
+                                </button>
+                                <button class="quick-action-btn" data-page="reserve-visit">
+                                    <i class="fas fa-calendar-check"></i>
+                                    <span>Reserve Visit</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Other pages content will be loaded here dynamically -->
+            </main>
+        </div>
+    </div>
+
+    <!-- Notification Panel -->
+    <div id="notificationPanel" class="notification-panel hidden">
+        <div class="notification-header">
+            <h3>Notifications</h3>
+            <button id="closeNotifications" class="btn btn-sm">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="notification-list" id="notificationList">
+            <!-- Notifications will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/Eyob/js/app.js"></script>
+</body>
+
+</html>
